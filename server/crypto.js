@@ -20,7 +20,6 @@ export const ENCRYPTED_COLUMNS = {
   tasks: ["title", "description"],
   time_blocks: ["activity", "location"],
   time_block_series: ["activity", "location"],
-  habits: ["name"],
   reflections: ["ratings"],
   schedule_events: ["details"],
   user_learning_events: ["data"],
