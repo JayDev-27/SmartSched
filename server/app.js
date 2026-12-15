@@ -206,11 +206,11 @@ app.get("/api/tasks", requireAuth, async (req, res) => {
 });
 
 app.post("/api/tasks", requireAuth, async (req, res) => {
-  const { title, description, type, priority, due_date, estimated_time } = req.body;
+  const { title, description } = req.body;
   if (typeof title !== "string" || !title.trim()) {
     return res.status(400).json({ error: "Title is required" });
   }
-  const { error: validationError } = validateTask(req.body);
+  const { task: validatedTask, error: validationError } = validateTask(req.body);
   if (validationError) return res.status(400).json({ error: validationError });
   const { data, error } = await req.supabase
     .from("tasks")
@@ -218,10 +218,7 @@ app.post("/api/tasks", requireAuth, async (req, res) => {
       user_id: req.userId,
       title: title.trim(),
       description,
-      type,
-      priority,
-      due_date,
-      estimated_time,
+      ...validatedTask,
     })
     .select();
   if (error) return serverError(res, error);
@@ -256,8 +253,9 @@ app.patch("/api/tasks/:id", requireAuth, async (req, res) => {
     }
     updates.title = updates.title.trim();
   }
-  const { error: validationError } = validateTask(updates, { partial: true });
+  const { task: validatedTask, error: validationError } = validateTask(updates, { partial: true });
   if (validationError) return res.status(400).json({ error: validationError });
+  Object.assign(updates, validatedTask);
   if ("time_spent" in updates && !isValidTimeSpent(updates.time_spent)) {
     return res.status(400).json({ error: "Time spent must be a whole number of minutes" });
   }
