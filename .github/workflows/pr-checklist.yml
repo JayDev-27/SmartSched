@@ -1,0 +1,31 @@
+name: PR checklist
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  checklist:
+    name: PR checklist
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check every box is ticked
+        env:
+          # Passed through an env var, never pasted into the script, so PR text can't run as shell.
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if ! printf '%s\n' "$BODY" | grep -q '^## Checklist'; then
+            echo "::error::The PR description is missing the '## Checklist' section. Restore it from .github/pull_request_template.md."
+            exit 1
+          fi
+
+          unticked=$(printf '%s\n' "$BODY" | grep -E '^\s*[-*] \[ \]' || true)
+          if [ -n "$unticked" ]; then
+            echo "::error::Tick every box in the PR checklist before this can merge. Still unticked:"
+            printf '%s\n' "$unticked"
+            exit 1
+          fi
+
+          echo "All checklist boxes are ticked."

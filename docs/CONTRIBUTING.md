@@ -42,7 +42,7 @@ For database changes:
 
 ## Opening a pull request
 
-Open a pull request against the repository’s default branch. Include:
+Open a pull request against the repository’s default branch. The description starts from a template with a checklist; the "PR checklist" check fails until every box is ticked. Include:
 
 - the problem being solved
 - a summary of the change
