@@ -212,6 +212,25 @@ describe("tasks", () => {
     });
   });
 
+  it("saves an empty due_date as null when creating a task", async () => {
+    fake.state.results = [{ data: [{ id: "t1", type: "homework", priority: "high", due_date: null }], error: null }];
+    const res = await request(app)
+      .post("/api/tasks")
+      .set(AUTH)
+      .send({ title: "Essay", type: "homework", priority: "high", due_date: "" });
+    expect(res.status).toBe(201);
+    const [, row] = callsOn("tasks").find(([method]) => method === "insert");
+    expect(row.due_date).toBeNull();
+  });
+
+  it("saves an empty due_date as null when updating a task", async () => {
+    fake.state.results = [{ data: [{ id: "t1", type: "homework", due_date: null }], error: null }];
+    const res = await request(app).patch("/api/tasks/t1").set(AUTH).send({ due_date: "" });
+    expect(res.status).toBe(200);
+    const [, updates] = callsOn("tasks").find(([method]) => method === "update");
+    expect(updates.due_date).toBeNull();
+  });
+
   it("needs a title", async () => {
     const res = await request(app).post("/api/tasks").set(AUTH).send({ title: "   " });
     expect(res.status).toBe(400);
