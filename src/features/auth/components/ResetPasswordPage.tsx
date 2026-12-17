@@ -114,7 +114,7 @@ export function ResetPasswordPage() {
               )}
 
               <Button type="submit" variant="contained" size="large" disabled={resending}>
-                {resending ? 'Sending...' : 'Send New Reset Link'}
+                {resending ? 'Sending...' : 'Send new reset link'}
               </Button>
             </Box>
           </CardContent>
@@ -176,7 +176,7 @@ export function ResetPasswordPage() {
             />
 
             <Button type="submit" variant="contained" size="large" disabled={submitting || !passwordValid}>
-              {submitting ? 'Updating...' : 'Update Password'}
+              {submitting ? 'Updating...' : 'Update password'}
             </Button>
           </Box>
         </CardContent>
