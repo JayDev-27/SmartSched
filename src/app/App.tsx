@@ -1,4 +1,4 @@
-import { ReactNode, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import {
   Avatar,
   Box,
@@ -28,6 +28,7 @@ import {
 import { AuthProvider, useAuth } from './lib/AuthContext';
 import { ProfileProvider, useProfile } from './lib/ProfileContext';
 import { needsConsent } from './lib/consent';
+import { titleForRoute } from './lib/pageTitle';
 import { colors } from './theme';
 import { AppearanceProvider, useAppearance } from './lib/AppearanceContext';
 import { HomePage } from '../features/home/components/HomePage';
@@ -268,6 +269,10 @@ function AppShell() {
   const juice = useJuicePrefs();
   const { accent } = useAppearance();
   const showBlob = showNav && juice.blob && !['/survey', '/consent'].includes(location.pathname);
+
+  useEffect(() => {
+    document.title = titleForRoute(location.pathname, Boolean(user));
+  }, [location.pathname, user]);
 
   if (isLanding) {
     return <RootPage />;
