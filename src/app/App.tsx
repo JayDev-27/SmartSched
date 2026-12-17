@@ -1,4 +1,4 @@
-import { ReactNode, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import {
   Avatar,
   Box,
@@ -268,6 +268,12 @@ function AppShell() {
   const juice = useJuicePrefs();
   const { accent } = useAppearance();
   const showBlob = showNav && juice.blob && !['/survey', '/consent'].includes(location.pathname);
+
+  useEffect(() => {
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname]);
 
   if (isLanding) {
     return <RootPage />;
