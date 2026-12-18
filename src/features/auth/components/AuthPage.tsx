@@ -44,8 +44,8 @@ export function AuthPage() {
               fullWidth
               sx={{ mb: 3 }}
             >
-              <ToggleButton value="login">Log In</ToggleButton>
-              <ToggleButton value="signup">Sign Up</ToggleButton>
+              <ToggleButton value="login">Log in</ToggleButton>
+              <ToggleButton value="signup">Sign up</ToggleButton>
             </ToggleButtonGroup>
           )}
 
@@ -131,10 +131,10 @@ export function AuthPage() {
               {submitting
                 ? 'Please wait...'
                 : mode === 'signup'
-                  ? 'Sign Up'
+                  ? 'Sign up'
                   : mode === 'forgot'
-                    ? 'Send Reset Link'
-                    : 'Log In'}
+                    ? 'Send reset link'
+                    : 'Log in'}
             </Button>
 
             {mode === 'forgot' && (

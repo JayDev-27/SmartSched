@@ -28,6 +28,7 @@ import {
 import { AuthProvider, useAuth } from './lib/AuthContext';
 import { ProfileProvider, useProfile } from './lib/ProfileContext';
 import { needsConsent } from './lib/consent';
+import { titleForRoute } from './lib/pageTitle';
 import { colors } from './theme';
 import { AppearanceProvider, useAppearance } from './lib/AppearanceContext';
 import { HomePage } from '../features/home/components/HomePage';
@@ -274,6 +275,10 @@ function AppShell() {
       window.scrollTo(0, 0);
     }
   }, [location.pathname]);
+
+  useEffect(() => {
+    document.title = titleForRoute(location.pathname, Boolean(user));
+  }, [location.pathname, user]);
 
   if (isLanding) {
     return <RootPage />;
